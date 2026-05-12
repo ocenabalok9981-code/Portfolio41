@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗽 যুক্তরাষ্ট্রের ইতিহাস | ১৭৭৬-১৮৬০ | অনার্স ৩য় বর্ষ</title>
+    <style>
+        :root {
+            --bg-cream: #fdfaf3;
+            --bg-surface: #faf5eb;
+            --bg-card: #fffef9;
+            --bg-card-back: #f5efe2;
+            --gold-soft: #b99b6c;
+            --gold-light: #d4b98c;
+            --gold-pale: #efe0c6;
+            --accent-blue: #4a6a7d;
+            --text-dark: #3e3629;
+            --text-soft: #5f5542;
+            --text-muted: #8f8876;
+            --border-cream: #e2d7c4;
+            --shadow-card: 0 6px 24px rgba(60, 50, 30, 0.07), 0 2px 4px rgba(0, 0, 0, 0.03);
+            --shadow-card-flipped: 0 10px 34px rgba(60, 50, 30, 0.13), 0 4px 10px rgba(0, 0, 0, 0.06);
+            --shadow-gold: 0 4px 16px rgba(185, 155, 108, 0.2);
+            --shadow-book: 0 18px 45px rgba(50, 40, 20, 0.14), 0 4px 10px rgba(0, 0, 0, 0.07);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --transition-smooth: 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-bn: 'Noto Sans Bengali', 'Kalpurush', 'Siyam Rupali', 'Vrinda', sans-serif;
+            --font-en: 'Crimson Text', 'Georgia', 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: var(--font-bn);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse at 25% 10%, rgba(185, 155, 108, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 85%, rgba(74, 106, 125, 0.03) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(250, 245, 235, 0.5) 0%, transparent 80%);
+            background-attachment: fixed;
+        }
+
+        /* Floating particles */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            animation: floatUp var(--dur) ease-in infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 0.15;
+                transform: translateY(42vh) scale(1.2);
+            }
+            100% {
+                transform: translateY(-10vh) scale(0.2);
+                opacity: 0;
+            }
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 20px 50px;
+        }
+
+        /* ────────── HEADER ────────── */
+        .header {
+            text-align: center;
+            padding: 28px 14px 14px;
+        }
+        .header-icon {
+            font-size: 3.6rem;
+            animation: gentleFloat 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 6px 14px rgba(185, 155, 108, 0.3));
+        }
+        @keyframes gentleFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .header h1 {
+            font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            font-family: var(--font-bn);
+            margin: 6px 0;
+            background: linear-gradient(180deg, #b99b6c 0%, #7a5f3d 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            word-spacing: 4px;
+            font-family: var(--font-en);
+            font-style: italic;
+        }
+        .header .divider {
+            width: 90px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+            margin: 12px auto;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+        .badge {
+            background: rgba(185, 155, 108, 0.08);
+            border: 1px solid rgba(185, 155, 108, 0.22);
+            padding: 6px 15px;
+            border-radius: 22px;
+            font-size: 0.8rem;
+            color: var(--text-soft);
+            letter-spacing: 0.4px;
+            font-family: var(--font-bn);
+            transition: var(--transition-smooth);
+        }
+
+        /* ────────── 3D BOOK ────────── */
+        .book-stage {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 28px;
+            perspective: 1400px;
+        }
+        .book-3d {
+            width: 320px;
+            cursor: pointer;
+            perspective: 1200px;
+            transition: var(--transition-smooth);
+        }
+        .book-3d:hover {
+            transform: translateY(-8px);
+        }
+        .book-3d-inner {
+            position: relative;
+            width: 100%;
+            height: 430px;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.15, 1);
+            transform-style: preserve-3d;
+        }
+        .book-3d.open .book-3d-inner {
+            transform: rotateY(-22deg);
+        }
+        .book-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 5px 16px 16px 5px;
+            box-shadow: var(--shadow-book);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px;
+            text-align: center;
+            overflow: hidden;
+            z-index: 2;
+            transform-origin: left center;
+            background: linear-gradient(155deg, #fbf7ee 0%, #f5ecd7 20%, #efe0c6 45%, #f5ecd7 65%, #e8d8b8 100%);
+            border: 2px solid #d4b98c;
+        }
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1.5px solid rgba(185, 155, 108, 0.35);
+            border-radius: 3px 10px 10px 3px;
+            pointer-events: none;
+        }
+        .book-cover .book-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            animation: gentleFloat 3.5s ease-in-out infinite;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+        }
+        .book-cover h2 {
+            font-size: 1.45rem;
+            color: #5c4328;
+            font-weight: 700;
+            font-family: var(--font-bn);
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+        .book-cover .book-sub {
+            font-size: 0.78rem;
+            color: #8f7b5e;
+            letter-spacing: 2px;
+            font-family: var(--font-en);
+            margin-top: 4px;
+        }
+        .book-cover .gold-line {
+            width: 50%;
+            height: 1px;
+            background: rgba(185, 155, 108, 0.55);
+            margin: 8px 0;
+        }
+        .book-cover .click-hint {
+            font-size: 0.75rem;
+            color: #a39070;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            animation: softPulse 2.5s ease-in-out infinite;
+        }
+        @keyframes softPulse {
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.9;
+            }
+        }
+        .book-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, transparent 100%);
+            border-radius: 2px 0 0 2px;
+        }
+        .book-pages {
+            position: absolute;
+            right: 0;
+            top: 2%;
+            width: 8px;
+            height: 96%;
+            background: repeating-linear-gradient(0deg,
+                    #fffef9 0px,
+                    #e8dcc8 1px,
+                    #fffef9 2px,
+                    #e8dcc8 3px);
+            border-radius: 0 3px 3px 0;
+            opacity: 0.55;
+        }
+
+        /* ────────── CONTENT AREA ────────── */
+        .content-area {
+            display: none;
+            animation: fadeSlideIn 0.55s ease forwards;
+        }
+        .content-area.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(185, 155, 108, 0.07);
+            border: 1px solid rgba(185, 155, 108, 0.2);
+            color: var(--text-soft);
+            padding: 8px 20px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-family: var(--font-bn);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+            margin-bottom: 18px;
+        }
+        .back-btn:hover {
+            border-color: var(--gold-soft);
+            background: rgba(185, 155, 108, 0.13);
+            box-shadow: var(--shadow-gold);
+            transform: translateX(-3px);
+        }
+        .subject-title {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .subject-title h2 {
+            font-size: 1.9rem;
+            color: var(--gold-soft);
+            font-family: var(--font-bn);
+            letter-spacing: 0.6px;
+        }
+        .subject-title .code {
+            color: var(--text-muted);
+            font-family: var(--font-en);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        /* ────────── TABS ────────── */
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            background: rgba(253, 250, 243, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 10px 8px;
+            border-radius: 32px;
+            border: 1px solid var(--border-cream);
+        }
+        .tab-btn {
+            padding: 8px 17px;
+            border-radius: 24px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-soft);
+            cursor: pointer;
+            font-family: var(--font-bn);
+            font-size: 0.84rem;
+            letter-spacing: 0.3px;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            color: #3e3629;
+            border-color: var(--gold-light);
+            background: rgba(185, 155, 108, 0.05);
+        }
+        .tab-btn.active {
+            background: var(--gold-soft);
+            color: #fffef9;
+            border-color: var(--gold-soft);
+            font-weight: 600;
+            box-shadow: 0 2px 12px rgba(185, 155, 108, 0.3);
+        }
+
+        /* ────────── TAB CONTENT ────────── */
+        .tab-content {
+            display: none;
+            animation: fadeSlideIn 0.4s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* ────────── QUESTION CARD (FIXED & ISOLATED) ────────── */
+        .question-card {
+            height: 180px;
+            cursor: pointer;
+            perspective: 900px;
+            position: relative;
+            z-index: 1;
+            transition: z-index 0s step-end, transform var(--transition-smooth);
+            isolation: isolate;
+        }
+        .question-card:hover {
+            z-index: 4;
+            transform: translateY(-3px);
+        }
+        .question-card.flipped {
+            z-index: 6 !important;
+            transform: translateY(-3px);
+        }
+        .question-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.15, 1);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .question-card.flipped .question-card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            outline: 1px solid transparent;
+        }
+        .card-front {
+            background: linear-gradient(170deg, #fffef9 0%, #fdfaf3 30%, #faf5eb 100%);
+            z-index: 2;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-cream);
+            transform: rotateY(0deg);
+            position: relative;
+        }
+        .card-front .corner {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .card-front .corner-tl {
+            top: 10px;
+            left: 10px;
+            border-top: 2px solid var(--gold-soft);
+            border-left: 2px solid var(--gold-soft);
+        }
+        .card-front .corner-tr {
+            top: 10px;
+            right: 10px;
+            border-top: 2px solid var(--gold-soft);
+            border-right: 2px solid var(--gold-soft);
+        }
+        .card-front .corner-bl {
+            bottom: 10px;
+            left: 10px;
+            border-bottom: 2px solid var(--gold-soft);
+            border-left: 2px solid var(--gold-soft);
+        }
+        .card-front .corner-br {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 2px solid var(--gold-soft);
+            border-right: 2px solid var(--gold-soft);
+        }
+        .card-front .question-text {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #3e3629;
+            font-family: var(--font-bn);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            padding: 0 4px;
+        }
+        .card-front .card-number {
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            font-size: 0.7rem;
+            color: #b0a080;
+            font-family: var(--font-en);
+            letter-spacing: 1px;
+        }
+        .card-back {
+            background: linear-gradient(160deg, #2a3a24 0%, #1f2c1a 30%, #243520 100%);
+            transform: rotateY(180deg);
+            border: 1px solid #3d5532;
+            box-shadow: var(--shadow-card-flipped), 0 0 26px rgba(80, 110, 50, 0.05);
+            z-index: 1;
+        }
+        .card-back .answer-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #b5cca0;
+            margin-bottom: 8px;
+            font-family: var(--font-en);
+        }
+        .card-back .answer-text {
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: #e2efce;
+            font-family: var(--font-bn);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            padding: 0 4px;
+        }
+        .card-back .sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.1rem;
+            animation: sparkleDrift 2.5s ease-in-out infinite;
+        }
+        .card-back .sparkle:nth-child(3) {
+            top: 8%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+        .card-back .sparkle:nth-child(4) {
+            bottom: 16%;
+            right: 9%;
+            animation-delay: 0.8s;
+        }
+        .card-back .sparkle:nth-child(5) {
+            top: 20%;
+            right: 14%;
+            animation-delay: 1.5s;
+        }
+        @keyframes sparkleDrift {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-6px) scale(1.3);
+                opacity: 0.75;
+            }
+        }
+
+        /* ────────── SEARCH & MODE ────────── */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .search-input {
+            padding: 10px 18px;
+            border-radius: 28px;
+            border: 1px solid var(--border-cream);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-dark);
+            font-family: var(--font-bn);
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 440px;
+            outline: none;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.3px;
+        }
+        .search-input:focus {
+            border-color: var(--gold-soft);
+            box-shadow: 0 0 0 3px rgba(185, 155, 108, 0.08);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .mode-toggle {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .mode-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-cream);
+            background: transparent;
+            color: var(--text-soft);
+            cursor: pointer;
+            font-family: var(--font-bn);
+            font-size: 0.8rem;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.3px;
+        }
+        .mode-btn.active {
+            background: var(--gold-soft);
+            border-color: var(--gold-soft);
+            color: #fffef9;
+            font-weight: 600;
+        }
+        .mode-btn:hover {
+            border-color: var(--gold-soft);
+        }
+
+        /* ────────── STATS ────────── */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: var(--font-bn);
+        }
+        .stat-item {
+            background: rgba(185, 155, 108, 0.05);
+            padding: 4px 13px;
+            border-radius: 16px;
+            border: 1px solid rgba(185, 155, 108, 0.13);
+        }
+        .stat-item span {
+            color: var(--gold-soft);
+            font-weight: 600;
+        }
+
+        /* ────────── MASCOT ────────── */
+        .mascot {
+            position: fixed;
+            bottom: 24px;
+            right: 22px;
+            z-index: 20;
+            pointer-events: none;
+            animation: mascotFloat 4.5s ease-in-out infinite;
+        }
+        @keyframes mascotFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-16px) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-5px) rotate(1deg);
+            }
+            75% {
+                transform: translateY(-12px) rotate(-1deg);
+            }
+        }
+        .mascot-body {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 38% 30%, #fdfaf3 0%, #d4b98c 45%, #b99b6c 100%);
+            border-radius: 48% 48% 42% 42%;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        .mascot-eyes {
+            position: absolute;
+            top: 17px;
+            left: 11px;
+            width: 18px;
+            height: 16px;
+            background: #2e2416;
+            border-radius: 50%;
+            box-shadow: 22px 0 0 #2e2416;
+        }
+        .mascot-eyes::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 4px;
+            box-shadow: 22px 0 0 #fff;
+        }
+        .mascot-beak {
+            position: absolute;
+            width: 10px;
+            height: 6px;
+            background: #d4943a;
+            border-radius: 50%;
+            top: 29px;
+            left: 29px;
+        }
+        .mascot-hat {
+            position: absolute;
+            top: -20px;
+            left: 7px;
+            width: 50px;
+            height: 30px;
+            background: #4a3624;
+            border-radius: 4px 4px 0 0;
+            transform: rotate(-3deg);
+        }
+        .mascot-hat::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: -6px;
+            width: 62px;
+            height: 5px;
+            background: #3a2818;
+            border-radius: 1px;
+        }
+        .mascot-hat-feather {
+            position: absolute;
+            top: -7px;
+            right: 5px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 13px solid #c9a050;
+            transform: rotate(14deg);
+        }
+
+        /* ────────── SCROLL TOP ────────── */
+        .scroll-top {
+            position: fixed;
+            bottom: 110px;
+            right: 22px;
+            z-index: 20;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border-cream);
+            color: var(--gold-soft);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(6px);
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .scroll-top:hover {
+            border-color: var(--gold-soft);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-3px);
+        }
+
+        /* ────────── FOOTER ────────── */
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 14px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.8px;
+            border-top: 1px solid var(--border-cream);
+            font-family: var(--font-bn);
+            line-height: 1.8;
+        }
+
+        /* ────────── RESPONSIVE ────────── */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .question-card {
+                height: 155px;
+            }
+            .book-3d {
+                width: 240px;
+            }
+            .book-3d-inner {
+                height: 320px;
+            }
+            .book-cover h2 {
+                font-size: 1.2rem;
+            }
+            .tab-nav {
+                gap: 4px;
+                padding: 7px 5px;
+            }
+            .tab-btn {
+                padding: 5px 10px;
+                font-size: 0.72rem;
+            }
+            .mascot {
+                bottom: 16px;
+                right: 6px;
+                transform: scale(0.6);
+            }
+            .scroll-top {
+                bottom: 88px;
+                right: 6px;
+            }
+            .card-front .question-text {
+                font-size: 0.86rem;
+            }
+            .card-back .answer-text {
+                font-size: 0.82rem;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+        }
+        @media (max-width: 400px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .question-card {
+                height: 140px;
+            }
+            .book-3d {
+                width: 190px;
+            }
+            .book-3d-inner {
+                height: 255px;
+            }
+            .book-cover h2 {
+                font-size: 1rem;
+            }
+            .book-cover .book-icon {
+                font-size: 3.5rem;
+            }
+            .card-front {
+                padding: 12px 8px;
+            }
+            .card-back {
+                padding: 12px 8px;
+            }
+            .tab-btn {
+                padding: 4px 7px;
+                font-size: 0.68rem;
+            }
+        }
+
+        /* ────────── PRINT ────────── */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .mascot,
+            .scroll-top,
+            .tab-nav,
+            .search-box,
+            .back-btn,
+            .particles-container,
+            .book-stage,
+            .mode-toggle,
+            .stats-bar,
+            .footer-note,
+            .badge-row,
+            .header .divider {
+                display: none !important;
+            }
+            .content-area {
+                display: block !important;
+            }
+            .question-card {
+                break-inside: avoid;
+                height: auto;
+                border: 1px solid #ccc;
+            }
+            .card-face {
+                position: static !important;
+                backface-visibility: visible !important;
+                box-shadow: none !important;
+            }
+            .card-back {
+                transform: none !important;
+                background: #f5f5f5 !important;
+                color: #000 !important;
+            }
+            .card-back .answer-text {
+                color: #000 !important;
+            }
+            .question-card-inner {
+                transform: none !important;
+            }
+            .card-front .corner {
+                display: none;
+            }
+            .card-back .sparkle {
+                display: none;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-icon">🗽</div>
+            <h1>যুক্তরাষ্ট্রের ইতিহাস</h1>
+            <p class="subtitle">1776 – 1860 · অনার্স ৩য় বর্ষ</p>
+            <div class="divider"></div>
+            <div class="badge-row">
+                <span class="badge">📜 স্বাধীনতা যুদ্ধ</span>
+                <span class="badge">🏛️ সংবিধান</span>
+                <span class="badge">⚖️ মনরো মতবাদ</span>
+                <span class="badge">🎩 অ্যান্ড্রু জ্যাকসন</span>
+                <span class="badge">🔔 ৫০টি ইউনিক প্রশ্ন</span>
+            </div>
+        </header>
+
+        <!-- 3D BOOK -->
+        <div class="book-stage">
+            <div class="book-3d" id="book3d" onclick="openBook()">
+                <div class="book-3d-inner">
+                    <div class="book-cover">
+                        <div class="book-spine"></div>
+                        <div class="book-pages"></div>
+                        <div class="book-icon">📖</div>
+                        <h2>মার্কিন<br>ইতিহাস</h2>
+                        <div class="book-sub">1776–1860</div>
+                        <div class="gold-line"></div>
+                        <div class="click-hint">🕯️ খুলতে ক্লিক করো</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area" id="contentArea">
+            <button class="back-btn" onclick="closeBook()">← 📚 লাইব্রেরিতে ফিরে যাও</button>
+            <div class="subject-title">
+                <h2>🗽 যুক্তরাষ্ট্রের ইতিহাস (১৭৭৬-১৮৬০)</h2>
+                <span class="code">অতি সংক্ষিপ্ত প্রশ্নোত্তর · ৫০টি ইউনিক কার্ড</span>
+            </div>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 প্রশ্ন খুঁজো... (বাংলায় লিখুন)" oninput="filterCards()">
+            </div>
+            <div class="mode-toggle">
+                <button class="mode-btn active" data-mode="flip">🔄 ফ্লিপ কার্ড</button>
+                <button class="mode-btn" data-mode="reveal">👁️ সব উত্তর দেখা</button>
+                <button class="mode-btn" data-mode="quiz">🧠 কুইজ মোড</button>
+            </div>
+            <div class="stats-bar" id="statsBar">
+                <span class="stat-item">📝 মোট প্রশ্ন: <span id="totalCount">0</span></span>
+                <span class="stat-item">✅ পড়া হয়েছে: <span id="seenCount">0</span></span>
+            </div>
+            <div class="tab-nav" id="tabNav"></div>
+            <div id="tabContents"></div>
+        </div>
+
+        <div class="footer-note">
+            🦉 <strong>টিপ:</strong> কার্ডে ক্লিক করলেই উত্তর দেখা যাবে · কুইজ মোডে নিজেকে পরীক্ষা করো · সব প্রশ্ন মনে থাকবে! 🦉
+        </div>
+    </div>
+
+    <div class="mascot" title="তোমার স্টাডি বাডি! 🦉">
+        <div class="mascot-body">
+            <div class="mascot-eyes"></div>
+            <div class="mascot-beak"></div>
+            <div class="mascot-hat">
+                <div class="mascot-hat-feather"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যাও">⬆</button>
+
+    <script>
+        // ==================== DATA ====================
+        const categoryData = {
+            'ব্যক্তি-পরিচয়': {
+                label: '👤 ব্যক্তি ও পরিচয়',
+                questions: [
+                    { q: 'আমেরিকার আদিবাসীদের কী বলা হয়?', a: 'রেড ইন্ডিয়ান।' },
+                    { q: 'যুক্তরাষ্ট্রের প্রথম প্রেসিডেন্ট কে?', a: 'জর্জ ওয়াশিংটন।' },
+                    { q: 'আমেরিকার স্বাধীনতার ঘোষণাপত্র কে রচনা করেন?', a: 'থমাস জেফারসন।' },
+                    { q: 'যুক্তরাষ্ট্রের প্রথম অর্থমন্ত্রী কে ছিলেন?', a: 'আলেকজান্ডার হ্যামিলটন।' },
+                    { q: 'যুক্তরাষ্ট্রের প্রথম পররাষ্ট্রমন্ত্রী কে ছিলেন?', a: 'থমাস জেফারসন।' },
+                    { q: 'যুক্তরাষ্ট্রের প্রথম প্রধান বিচারপতি কে ছিলেন?', a: 'জন জে (John Jay)।' },
+                    { q: '\'Uncle Tom\'s Cabin\' এর রচয়িতা কে?', a: 'হ্যারিয়েট বিচার স্টো।' },
+                    { q: '\'Common Sense\' পুস্তিকার লেখক কে?', a: 'থমাস পেইন।' },
+                    { q: '\'Letter from a Farmer\' কে লিখেছেন?', a: 'জন ডিকিনসন।' },
+                    { q: 'পিলগ্রিম ফাদারস (Pilgrim Fathers) কারা?',
+                        a: '১৬২০ সালে মেফ্লাওয়ার জাহাজে করে আসা প্রথম দিকের ইংরেজ বসতিস্থাপনকারী।' },
+                    { q: 'অ্যান্ড্রু জ্যাকসন কে ছিলেন?',
+                    a: 'যুক্তরাষ্ট্রের সপ্তম প্রেসিডেন্ট এবং ডেমোক্রেটিক যুগের সূচনাকারী।' },
+                    { q: 'অ্যালেকজান্ডার হ্যামিলটন কোন দলের নেতা ছিলেন?', a: 'ফেডারেলিস্ট পার্টি।' },
+                ]
+            },
+            'দলিল-সংবিধান': {
+                label: '📜 দলিল, আইন ও সংবিধান',
+                questions: [
+                    { q: 'যুক্তরাষ্ট্রের সংবিধান কবে প্রণীত হয়?', a: '১৭৮৭ সালে।' },
+                    { q: 'সংবিধান কার্যকর হয় কবে?', a: '১৭৮৯ সালে।' },
+                    { q: '\'Bill of Rights\' কী?', a: 'মার্কিন সংবিধানের প্রথম ১০টি সংশোধনী।' },
+                    { q: 'যুক্তরাষ্ট্রের আইনসভার নাম কী?', a: 'কংগ্রেস।' },
+                    { q: 'কংগ্রেসের উচ্চকক্ষের নাম কী?', a: 'সিনেট (Senate)।' },
+                    { q: 'কংগ্রেসের নিম্নকক্ষের নাম কী?', a: 'হাউস অব রিপ্রেজেন্টেটিভস।' },
+                    { q: 'পকেট ভেটো (Pocket Veto) কী?', a: 'প্রেসিডেন্টের বিলে স্বাক্ষর না করে ঝুলিয়ে রাখার ক্ষমতা।' },
+                    { q: 'কোয়ার্টারিং অ্যাক্ট (Quartering Act) কী?', a: 'ব্রিটিশ সৈন্যদের আবাসন ও খাদ্যের ব্যবস্থার আইন।' },
+                    { q: 'স্ট্যাম্প অ্যাক্ট (Stamp Act) কবে পাস হয়?', a: '১৭৬৫ সালে।' },
+                    { q: 'চাকরিতে নিয়োগের \'Spoils System\' কে প্রবর্তন করেন?', a: 'অ্যান্ড্রু জ্যাকসন।' },
+                    { q: 'কততম সংশোধনীর মাধ্যমে দাসপ্রথা বিলুপ্ত হয়?', a: '১৩তম সংশোধনী।' },
+                    { q: 'যুক্তরাষ্ট্রের সংবিধানের জনক কে?', a: 'জেমস ম্যাডিসন।' },
+                    { q: 'কনফেডারেশন কী?', a: 'স্বাধীনতা যুদ্ধের সময় অঙ্গরাজ্যগুলোর মধ্যে গঠিত শিথিল জোট।' },
+                ]
+            },
+            'যুদ্ধ-আন্দোলন': {
+                label: '⚔️ যুদ্ধ ও আন্দোলন',
+                questions: [
+                    { q: 'আমেরিকার স্বাধীনতা যুদ্ধ শেষ হয় কোন চুক্তিতে?', a: '১৭৮৩ সালের প্যারিস চুক্তিতে।' },
+                    { q: 'বোস্টন টি পার্টি (Boston Tea Party) কবে হয়?', a: '১৭৭৩ সালে।' },
+                    { q: 'বোস্টন হত্যাকাণ্ড (Boston Massacre) কবে হয়?', a: '১৭৭০ সালে।' },
+                    { q: '১৮১২ সালের যুদ্ধ কাদের মধ্যে হয়েছিল?', a: 'যুক্তরাষ্ট্র ও ব্রিটেন।' },
+                    { q: 'কোন যুদ্ধকে \'দ্বিতীয় স্বাধীনতা যুদ্ধ\' বলা হয়?', a: '১৮১২ সালের যুদ্ধকে।' },
+                    { q: 'মেক্সিকো-আমেরিকা যুদ্ধ কবে শুরু হয়?', a: '১৮৪৬ সালে (শেষ ১৮৪৮ সালে)।' },
+                    { q: 'আমেরিকার গৃহযুদ্ধ কবে শুরু হয়?', a: '১৮৬১ সালে।' },
+                    { q: 'নুলফিকেশন (Nullification) আন্দোলন কী?',
+                    a: 'কেন্দ্রীয় আইন মানতে কোনো কোনো অঙ্গরাজ্যের অস্বীকৃতি।' },
+                    { q: 'শায় এর বিদ্রোহ (Shays\' Rebellion) কবে হয়?', a: '১৭৮৬-৮৭ সালে।' },
+                    { q: 'হুইসকি বিদ্রোহ (Whiskey Rebellion) কেন হয়েছিল?', a: 'মদের ওপর কর আরোপের প্রতিবাদে।' },
+                ]
+            },
+            'পররাষ্ট্রনীতি-সম্প্রসারণ': {
+                label: '🌎 পররাষ্ট্রনীতি ও সম্প্রসারণ',
+                questions: [
+                    { q: 'মনরো মতবাদ (Monroe Doctrine) কবে ঘোষিত হয়?', a: '১৮২৩ সালে।' },
+                    { q: 'মনরো মতবাদের মূল কথা কী?',
+                        a: 'আমেরিকান মহাদেশে ইউরোপীয়দের কোনো হস্তক্ষেপ বরদাশত করা হবে না।' },
+                    { q: 'লুইজিয়ানা ক্রয় (Louisiana Purchase) কবে হয়?', a: '১৮০৩ সালে।' },
+                    { q: 'লুইজিয়ানা কার কাছ থেকে কেনা হয়?', a: 'ফ্রান্সের কাছ থেকে।' },
+                    { q: 'ফ্লোরিডা কার কাছ থেকে কেনা হয়?', a: 'স্পেনের কাছ থেকে (১৮১৯)।' },
+                    { q: 'আলাস্কা কার কাছ থেকে কেনা হয়?', a: 'রাশিয়ার কাছ থেকে।' },
+                    { q: '\'Manifest Destiny\' কী?',
+                        a: 'উত্তর আমেরিকাজুড়ে নিজেদের শাসন বিস্তারের ঐশ্বরিক অধিকারের বিশ্বাস।' },
+                    { q: 'লুইস ও ক্লার্কের অভিযান কেন হয়েছিল?', a: 'লুইজিয়ানা অঞ্চলটি ঘুরে দেখার জন্য।' },
+                ]
+            },
+            'ভৌগোলিক-বিবিধ': {
+                label: '🗺️ ভৌগোলিক ও বিবিধ',
+                questions: [
+                    { q: 'আমেরিকায় প্রথম ইংরেজ বসতি কোনটি?', a: 'জেমসটাউন (১৬০৭)।' },
+                    { q: 'মেফ্লাওয়ার (Mayflower) কী?', a: 'তীর্থযাত্রীদের বহনকারী বিখ্যাত জাহাজের নাম।' },
+                    { q: 'ইলেকটোরাল কলেজ কী?', a: 'প্রেসিডেন্ট নির্বাচনের নির্বাচক মণ্ডলী।' },
+                    { q: 'হ্যামিলটনের অর্থনৈতিক পরিকল্পনা কী ছিল?', a: 'জাতীয় ব্যাংক প্রতিষ্ঠা ও ঋণ পরিশোধ।' },
+                    { q: 'বর্তমানে মার্কিন যুক্তরাষ্ট্রে কয়টি অঙ্গরাজ্য?', a: '৫০টি।' },
+                    { q: 'স্বাধীনতা যুদ্ধের সময় উপনিবেশ কয়টি ছিল?', a: '১৩টি।' },
+                    { q: 'অ্যান্ড্রু জ্যাকসনকে কী নামে ডাকা হতো?', a: 'ওল্ড হিকোরি (Old Hickory)।' },
+                ]
+            },
+        };
+
+        const catKeys = ['ব্যক্তি-পরিচয়', 'দলিল-সংবিধান', 'যুদ্ধ-আন্দোলন', 'পররাষ্ট্রনীতি-সম্প্রসারণ',
+        'ভৌগোলিক-বিবিধ'];
+        let currentMode = 'flip';
+        let seenCards = new Set();
+        let bookOpen = false;
+        let activeCatKey = catKeys[0];
+
+        // ==================== PARTICLES ====================
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            let html = '';
+            for (let i = 0; i < 45; i++) {
+                const size = Math.random() * 2 + 0.7;
+                const x = Math.random() * 100;
+                const dur = Math.random() * 9 + 7;
+                const delay = Math.random() * 8;
+                html +=
+                    `<div class="particle" style="left:${x}%;width:${size}px;height:${size}px;--dur:${dur}s;animation-delay:${delay}s;"></div>`;
+            }
+            container.innerHTML = html;
+        }
+        createParticles();
+
+        // ==================== BOOK OPEN / CLOSE ====================
+        function openBook() {
+            bookOpen = true;
+            document.getElementById('book3d').classList.add('open');
+            document.getElementById('contentArea').classList.add('active');
+            document.querySelector('.book-stage').style.pointerEvents = 'none';
+            document.querySelector('.book-stage').style.opacity = '0.5';
+            seenCards.clear();
+            activeCatKey = catKeys[0];
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateScrollTop();
+        }
+
+        function closeBook() {
+            bookOpen = false;
+            document.getElementById('book3d').classList.remove('open');
+            document.getElementById('contentArea').classList.remove('active');
+            document.querySelector('.book-stage').style.pointerEvents = 'auto';
+            document.querySelector('.book-stage').style.opacity = '1';
+            document.getElementById('searchInput').value = '';
+            seenCards.clear();
+            updateStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateScrollTop();
+        }
+
+        // ==================== RENDER ====================
+        function renderAll() {
+            // Tab nav
+            let navHtml = '';
+            catKeys.forEach((key, i) => {
+                navHtml +=
+                    `<button class="tab-btn ${key===activeCatKey?'active':''}" data-cat="${key}">${categoryData[key].label} <small>(${categoryData[key].questions.length})</small></button>`;
+            });
+            document.getElementById('tabNav').innerHTML = navHtml;
+
+            // Attach tab click handlers via delegation
+            document.getElementById('tabNav').addEventListener('click', function(e) {
+                const btn = e.target.closest('.tab-btn');
+                if (!btn) return;
+                const catKey = btn.getAttribute('data-cat');
+                if (catKey) switchTab(catKey, btn);
+            });
+
+            // Tab contents
+            let contentsHtml = '';
+            catKeys.forEach((key) => {
+                contentsHtml +=
+                    `<div class="tab-content ${key===activeCatKey?'active':''}" id="tab-${key}" data-cat="${key}">`;
+                contentsHtml += `<div class="cards-grid" id="cardsGrid-${key}">`;
+                categoryData[key].questions.forEach((item, qi) => {
+                    const cardId = `card-${key}-${qi}`;
+                    contentsHtml += `
+                <div class="question-card" id="${cardId}" data-cat="${key}" data-index="${qi}">
+                  <div class="question-card-inner">
+                    <div class="card-face card-front">
+                      <span class="corner corner-tl"></span><span class="corner corner-tr"></span>
+                      <span class="corner corner-bl"></span><span class="corner corner-br"></span>
+                      <span class="card-number">#${qi+1}</span>
+                      <p class="question-text">${item.q}</p>
+                    </div>
+                    <div class="card-face card-back">
+                      <span class="sparkle">✨</span><span class="sparkle">💡</span><span class="sparkle">🌟</span>
+                      <span class="answer-label">— উত্তর —</span>
+                      <p class="answer-text">${item.a}</p>
+                    </div>
+                  </div>
+                </div>`;
+                });
+                contentsHtml += `</div></div>`;
+            });
+            document.getElementById('tabContents').innerHTML = contentsHtml;
+
+            // Attach card handlers via delegation on each grid
+            catKeys.forEach(key => {
+                const grid = document.getElementById(`cardsGrid-${key}`);
+                if (grid) {
+                    grid.addEventListener('click', function(e) {
+                        const card = e.target.closest('.question-card');
+                        if (!card) return;
+                        handleCardClick(card);
+                    });
+                }
+            });
+
+            updateStats();
+            applyModeToAll();
+        }
+
+        function switchTab(catKey, btn) {
+            activeCatKey = catKey;
+            document.querySelectorAll('#tabNav .tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#tabContents .tab-content').forEach(c => c.classList.remove('active'));
+            const target = document.getElementById(`tab-${catKey}`);
+            if (target) target.classList.add('active');
+            applyModeToAll();
+        }
+
+        // ==================== CARD HANDLING ====================
+        function handleCardClick(card) {
+            if (!card) return;
+            const cardId = card.id;
+
+            if (currentMode === 'reveal') return;
+
+            card.classList.toggle('flipped');
+
+            if (card.classList.contains('flipped')) {
+                seenCards.add(cardId);
+                updateStats();
+            }
+        }
+
+        // ==================== MODES ====================
+        function setMode(mode, btn) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyModeToAll();
+        }
+
+        function applyModeToAll() {
+            const activeContent = document.querySelector('#tabContents .tab-content.active');
+            if (!activeContent) return;
+            const cards = activeContent.querySelectorAll('.question-card');
+
+            cards.forEach(card => {
+                const cardId = card.id;
+                card.style.cursor = 'pointer';
+
+                if (currentMode === 'flip') {
+                    card.classList.remove('flipped');
+                    if (seenCards.has(cardId)) {
+                        card.classList.add('flipped');
+                    }
+                } else if (currentMode === 'reveal') {
+                    card.classList.add('flipped');
+                    seenCards.add(cardId);
+                    card.style.cursor = 'default';
+                } else if (currentMode === 'quiz') {
+                    card.classList.remove('flipped');
+                    seenCards.delete(cardId);
+                }
+            });
+
+            updateStats();
+        }
+
+        // Attach mode button handlers
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const mode = this.getAttribute('data-mode');
+                setMode(mode, this);
+            });
+        });
+
+        // ==================== SEARCH ====================
+        function filterCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            document.querySelectorAll('#tabContents .tab-content').forEach(tc => {
+                const cards = tc.querySelectorAll('.question-card');
+                let anyVisible = false;
+                cards.forEach(card => {
+                    const qText = card.querySelector('.question-text')?.textContent.toLowerCase() || '';
+                    const aText = card.querySelector('.answer-text')?.textContent.toLowerCase() || '';
+                    const matches = !query || qText.includes(query) || aText.includes(query);
+                    card.style.display = matches ? '' : 'none';
+                    if (matches) anyVisible = true;
+                    if (matches && query) {
+                        const qtEl = card.querySelector('.question-text');
+                        qtEl.innerHTML = highlightText(qtEl.textContent, query);
+                    } else if (matches && !query) {
+                        const qtEl = card.querySelector('.question-text');
+                        qtEl.textContent = qtEl.textContent;
+                    }
+                });
+                tc.style.display = anyVisible || !query ? '' : 'none';
+            });
+        }
+
+        function highlightText(text, query) {
+            if (!query) return text;
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escaped})`, 'gi');
+            return text.replace(regex,
+                '<span style="background:rgba(185,155,108,0.25);border-radius:3px;padding:1px 3px;">$1</span>');
+        }
+
+        // ==================== STATS ====================
+        function updateStats() {
+            let total = 0;
+            catKeys.forEach(key => { total += categoryData[key].questions.length; });
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('seenCount').textContent = seenCards.size;
+        }
+
+        // ==================== SCROLL TOP ====================
+        function updateScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            if (window.scrollY > 350) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        }
+        window.addEventListener('scroll', updateScrollTop);
+
+        // ==================== KEYBOARD ====================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && bookOpen) closeBook();
+            if (e.key === 'Enter' && !bookOpen) openBook();
+        });
+
+        // ==================== INIT ====================
+        console.log('🗽 যুক্তরাষ্ট্রের ইতিহাস লোড হয়েছে! (ফিক্সড ভার্সন)');
+        console.log('🕯️ বইয়ে ক্লিক করো · Enter চাপো · ESC দিয়ে ফিরে আসো');
+        console.log('🔧 প্রতিটি ফ্লিপ কার্ড এখন স্বাধীনভাবে কাজ করবে — কোনো মিশে যাওয়ার সমস্যা নেই');
+        let totalQ = 0;
+        catKeys.forEach(k => totalQ += categoryData[k].questions.length);
+        console.log('📝 মোট ইউনিক প্রশ্ন:', totalQ);
+        updateScrollTop();
+    </script>
+</body>
+</html>
